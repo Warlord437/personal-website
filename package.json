@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "NEXT_DIST_DIR=.next-dev next dev --turbo --hostname 127.0.0.1 --port 3000",
-    "build": "NEXT_DIST_DIR=.next-prod next build",
-    "start": "NEXT_DIST_DIR=.next-prod next start --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "build:isolated": "NEXT_DIST_DIR=.next-prod next build",
+    "start:isolated": "NEXT_DIST_DIR=.next-prod next start --hostname 127.0.0.1 --port 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

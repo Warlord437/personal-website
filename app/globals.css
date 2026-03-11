@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: 224 39% 7%;
+  --foreground: 210 40% 96%;
+  --muted: 217 19% 67%;
+  --border: 221 27% 19%;
+  --card: 223 30% 10%;
+  --primary: 197 92% 61%;
+  --secondary: 247 73% 68%;
+  --accent: 187 94% 62%;
+  --ring: 197 92% 61%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  min-height: 100%;
+  background-color: hsl(var(--background));
+}
+
+body {
+  min-height: 100vh;
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(56, 189, 248, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 0%, rgba(129, 140, 248, 0.1), transparent 24%),
+    radial-gradient(circle at 52% 92%, rgba(34, 211, 238, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+  color: hsl(var(--foreground));
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.24);
+  color: hsl(var(--foreground));
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.04em];
+  }
+
+  p {
+    @apply leading-7 text-white/70;
+  }
+
+  a,
+  button {
+    @apply outline-none transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-[1.75rem] border border-white/10 bg-white/[0.04] shadow-panel backdrop-blur-xl;
+  }
+
+  .section-space {
+    @apply py-24 sm:py-32;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

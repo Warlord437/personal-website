@@ -1,0 +1,10 @@
+.next
+.next-dev
+.next-prod
+node_modules
+out
+coverage
+.DS_Store
+*.log
+*.tsbuildinfo
+.vercel

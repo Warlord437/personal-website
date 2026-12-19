@@ -1,59 +1,56 @@
 export const siteConfig = {
   name: "Tathagata Saha",
-  title: "AI Product Manager | Technical PM | Product Operator",
+  title: "AI researcher and product builder",
   statement:
-    "I turn high-friction workflows into AI product systems teams can trust, ship, and scale.",
+    "I study how AI agents and people work together on real software, and I build open tools that make that work easier to check.",
   description:
-    "Scrollytelling portfolio foundation for Tathagata Saha, an AI Product Manager and Technical PM focused on AI systems, RAG workflows, agentic products, and retrieval-based tools.",
+    "Tathagata Saha is an independent researcher and builder. He studies how AI coding agents and the people who review them share the work, and builds open tools like Citefind and Frontier Outpost.",
   keywordPills: [
-    "RAG",
     "AI Agents",
+    "Code Review",
+    "Human and AI",
     "Retrieval",
-    "Product Strategy",
-    "System Design",
-    "Experimentation",
+    "Product Building",
+    "Open Source",
   ],
   heroSignals: [
     {
-      eyebrow: "Best with",
-      title: "Workflow-heavy AI products",
+      eyebrow: "Now",
+      title: "Independent researcher",
       description:
-        "Especially retrieval systems, developer tools, enterprise workflow products, and applied AI platforms.",
+        "Since July 2026 I have been studying how AI agents fit into real teams, and I am applying to PhD programs for Fall 2027.",
     },
     {
-      eyebrow: "Operating range",
-      title: "Consumer speed to AI-native systems",
+      eyebrow: "Before",
+      title: "Engineer, then product",
       description:
-        "I work across user flow, system design, experimentation, and AI behavior instead of treating them as separate tracks.",
+        "I started as a software engineer and moved into AI product work across India, the US and Taiwan.",
     },
     {
-      eyebrow: "What teams get",
-      title: "Clearer product logic and stronger trust loops",
+      eyebrow: "Open to",
+      title: "Research and applied AI roles",
       description:
-        "The leverage is not just shipping features. It is structuring ambiguity into a product system people can actually use and inspect.",
+        "I am happy to talk about research collaborations and product roles where AI agents do real work.",
     },
   ],
   reviewPath: [
     {
-      eyebrow: "Context",
-      title: "My journey",
-      description:
-        "See how software, data, and product roles shaped the way I work with AI systems.",
+      eyebrow: "About",
+      title: "About me",
+      description: "Where I started and how I got from software to AI research.",
       href: "#my-journey",
     },
     {
-      eyebrow: "Systems",
-      title: "Featured projects",
-      description:
-        "Scan the product set quickly and compare the workflow problems, system logic, and PM moves.",
-      href: "#featured-projects",
+      eyebrow: "Research",
+      title: "What I study",
+      description: "My paper on AI coding agents and the questions I am working on.",
+      href: "#research",
     },
     {
-      eyebrow: "Proof",
-      title: "Repo Assistant deep dive",
-      description:
-        "Open the most complete walkthrough for product framing, architecture, and trust design.",
-      href: "#featured-case-study",
+      eyebrow: "Build",
+      title: "Projects",
+      description: "Open tools and products I have built, with links you can try.",
+      href: "#featured-projects",
     },
   ],
   buildProcess: [
@@ -87,7 +84,7 @@ export const siteConfig = {
     },
   ],
   buildFramework: {
-    eyebrow: "PM Operating Model",
+    eyebrow: "How I work",
     title: "Messy workflow in. Trusted product system out.",
     description:
       "I focus on workflows where context breaks first, trust matters, and product value depends on system clarity rather than feature volume.",
@@ -142,8 +139,8 @@ export const siteConfig = {
       status: "Coming next",
     },
     {
-      slug: "context-based-file-search",
-      title: "Context-Based File Search",
+      slug: "citefind",
+      title: "Citefind",
       summary: "Detailed product story coming next.",
       href: undefined,
       status: "Coming next",
@@ -158,12 +155,11 @@ export const siteConfig = {
   ],
   links: {
     projects: "#featured-projects",
-    resume: "/documents/tathagata-saha-resume.pdf",
     github: "https://github.com/Warlord437",
     linkedin: "https://www.linkedin.com/in/tathagata--saha/",
     email: "mailto:tathagatasaha173@gmail.com",
   },
-  footerLine: "Let’s build AI products users can trust.",
+  footerLine: "Let’s talk about AI agents, research or product work.",
   footerNote:
-    "If you are hiring for AI Product Manager, Technical PM, or workflow-heavy applied AI roles, email is the fastest path.",
+    "If you are researching how people and AI agents work together, or building applied AI products, email is the fastest way to reach me.",
 } as const;

@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { featuredProjects, type FeaturedProjectId } from "@/lib/project-showcase";
 
 export function FeaturedProjectsShowcase() {
-  const [activeProjectId, setActiveProjectId] = useState<FeaturedProjectId>("repo-assistant-ai");
+  const [activeProjectId, setActiveProjectId] = useState<FeaturedProjectId>("citefind");
   const activeProject =
     featuredProjects.find((project) => project.id === activeProjectId) ?? featuredProjects[0];
 
@@ -25,8 +25,8 @@ export function FeaturedProjectsShowcase() {
         <SectionHeading
           eyebrow="Featured Projects"
           titleId="featured-projects-title"
-          title="Featured systems first. Repo Assistant carries the deepest PM signal."
-          description="Use the grid for a fast scan across the product set, then open Repo Assistant for the clearest end-to-end case study."
+          title="Open tools and products I have built."
+          description="Pick a project to see the problem, what I built and the decision that shaped it. Repo Assistant has a full write up further down the page."
         />
       </MotionReveal>
 
@@ -41,15 +41,15 @@ export function FeaturedProjectsShowcase() {
                       Quick Scan
                     </span>
                     <p className="text-sm leading-6 text-white/62">
-                      Compare the systems quickly, then go deep only where the product logic and PM judgment need a closer read.
+                      Pick a project to see how it works, then follow the link to try it or read the code.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     {[
-                      "Select a system",
-                      "Scan the product logic",
-                      "Open proof if needed",
+                      "Pick a project",
+                      "See the problem",
+                      "Try it",
                     ].map((step) => (
                       <span
                         key={step}

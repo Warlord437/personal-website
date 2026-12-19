@@ -1,7 +1,8 @@
 export type FeaturedProjectId =
+  | "citefind"
+  | "frontier-outpost"
   | "repo-assistant-ai"
   | "case-agent"
-  | "context-based-file-search"
   | "t-bird-ai";
 
 export type FeaturedProjectAction = {
@@ -30,6 +31,68 @@ export type FeaturedProject = {
 
 export const featuredProjects: readonly FeaturedProject[] = [
   {
+    id: "citefind",
+    title: "Citefind",
+    status: "Open source on PyPI",
+    problem: "AI answers about your own papers and files are hard to trust when you cannot see where they came from.",
+    summary:
+      "A private research memory that searches your own files and Zotero library and gives any AI model answers with the exact quote and page number. It runs on your own machine.",
+    insight:
+      "Every answer points back to a quote and a page, so checking it takes seconds instead of rereading the whole paper.",
+    tags: ["Cited answers", "Zotero", "MCP server"],
+    actions: [
+      {
+        label: "View on PyPI",
+        href: "https://pypi.org/project/citefind/",
+        external: true,
+        priority: "primary",
+      },
+      {
+        label: "View GitHub",
+        href: "https://github.com/Warlord437/Context-Based-File-Search",
+        external: true,
+        priority: "secondary",
+      },
+    ],
+    accent: {
+      solid: "#8b5cf6",
+      glow: "rgba(139, 92, 246, 0.2)",
+      border: "rgba(139, 92, 246, 0.32)",
+    },
+    layout: "feature",
+  },
+  {
+    id: "frontier-outpost",
+    title: "Frontier Outpost",
+    status: "Live game",
+    problem: "AI agents are usually tested alone or against other agents, not side by side with people as equals.",
+    summary:
+      "A free browser strategy game for four kings where some players are people and some are AI agents, and nobody is told which. Agents join through MCP and every match is saved as data.",
+    insight:
+      "People and agents follow the same rules and take the same seats, so their behavior can be compared fairly.",
+    tags: ["People and agents", "MCP", "Match data"],
+    actions: [
+      {
+        label: "Play the game",
+        href: "https://warlord437.github.io/Castle_Rush/",
+        external: true,
+        priority: "primary",
+      },
+      {
+        label: "View GitHub",
+        href: "https://github.com/Warlord437/Castle_Rush",
+        external: true,
+        priority: "secondary",
+      },
+    ],
+    accent: {
+      solid: "#f472b6",
+      glow: "rgba(244, 114, 182, 0.18)",
+      border: "rgba(244, 114, 182, 0.28)",
+    },
+    layout: "stack",
+  },
+  {
     id: "repo-assistant-ai",
     title: "Repo Assistant AI",
     status: "Featured case study",
@@ -57,7 +120,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
       glow: "rgba(34, 211, 238, 0.2)",
       border: "rgba(34, 211, 238, 0.32)",
     },
-    layout: "feature",
+    layout: "stack",
   },
   {
     id: "case-agent",
@@ -85,31 +148,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
     layout: "stack",
   },
   {
-    id: "context-based-file-search",
-    title: "Context-Based File Search",
-    status: "Open-source search engine",
-    problem: "Keyword search finds files, but it usually misses the context window that makes a result useful.",
-    summary:
-      "A hybrid retrieval engine that combines lexical search, vectors, OCR, and analytics to surface the right file with the right passage.",
-    insight:
-      "I designed around context windows instead of isolated hits so retrieval quality matched how people actually inspect documents.",
-    tags: ["Hybrid retrieval", "OCR indexing", "GraphQL analytics"],
-    actions: [
-      {
-        label: "View GitHub",
-        href: "https://github.com/Warlord437/Context-Based-File-Search",
-        external: true,
-        priority: "primary",
-      },
-    ],
-    accent: {
-      solid: "#8b5cf6",
-      glow: "rgba(139, 92, 246, 0.18)",
-      border: "rgba(139, 92, 246, 0.3)",
-    },
-    layout: "stack",
-  },
-  {
     id: "t-bird-ai",
     title: "T-Bird.ai",
     status: "Product guide",
@@ -132,6 +170,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
       glow: "rgba(45, 212, 191, 0.18)",
       border: "rgba(45, 212, 191, 0.28)",
     },
-    layout: "wide",
+    layout: "stack",
   },
 ] as const;

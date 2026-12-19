@@ -10,29 +10,29 @@ import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 const floatingPills = [
-  { label: "RAG", className: "left-[4%] top-[14%] lg:left-[56%] lg:top-[10%]", delay: 0 },
+  { label: "AI Agents", className: "left-[4%] top-[14%] lg:left-[56%] lg:top-[10%]", delay: 0 },
   {
-    label: "AI Agents",
+    label: "Code Review",
     className: "right-[4%] top-[18%] lg:right-[2%] lg:top-[16%]",
     delay: 0.15,
   },
   {
-    label: "Retrieval",
+    label: "Open Source",
     className: "left-[8%] bottom-[22%] lg:left-[50%] lg:bottom-[18%]",
     delay: 0.25,
   },
   {
-    label: "Product Strategy",
+    label: "Human and AI",
     className: "right-[8%] bottom-[18%] lg:right-[8%] lg:bottom-[20%]",
     delay: 0.35,
   },
   {
-    label: "System Design",
+    label: "Retrieval",
     className: "left-[28%] top-[54%] lg:left-[66%] lg:top-[60%]",
     delay: 0.45,
   },
   {
-    label: "Experimentation",
+    label: "Product Building",
     className: "right-[18%] top-[56%] lg:right-[18%] lg:top-[56%]",
     delay: 0.55,
   },
@@ -159,7 +159,7 @@ export function HeroSection() {
                 className="space-y-6"
               >
                 <PillBadge className="bg-white/[0.06] text-white/82">
-                  AI Product Portfolio
+                  Research and Projects
                 </PillBadge>
                 <div className="space-y-5">
                   <span className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.3em] text-white/46">
@@ -185,7 +185,6 @@ export function HeroSection() {
                 className="flex flex-wrap gap-3"
               >
                 <ActionChip href={siteConfig.links.projects} label="View Projects" priority="primary" />
-                <ActionChip href={siteConfig.links.resume} label="Resume" />
                 <ActionChip href={siteConfig.links.github} label="GitHub" />
                 <ActionChip href={siteConfig.links.linkedin} label="LinkedIn" />
               </motion.div>
@@ -198,11 +197,11 @@ export function HeroSection() {
               >
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/64">
                   <span className="h-2 w-2 rounded-full bg-accent shadow-glow" />
-                  Open to AI Product Manager and Technical PM roles
+                  Open to research and applied AI roles
                 </span>
                 <span className="hidden h-px w-10 bg-white/10 sm:block" />
                 <span className="max-w-xl text-sm leading-6 text-white/56">
-                  Best for teams where product value depends on workflow clarity, system design, and trustworthy AI behavior.
+                  I like problems where AI agents do real work and people still need to check it.
                 </span>
               </motion.div>
 

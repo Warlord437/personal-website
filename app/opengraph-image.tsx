@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #070b16 0%, #0f172a 60%, #1e1b4b 100%)",
-          color: "white",
+          background: "#EEF1F4",
+          color: "#18202E",
           fontFamily: "sans-serif",
         }}
       >
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
             fontSize: 28,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: "rgba(255,255,255,0.55)",
+            color: "#5B6576",
           }}
         >
           Tathagata Saha
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
             display: "flex",
             marginTop: 32,
             fontSize: 32,
-            color: "rgba(255,255,255,0.7)",
+            color: "#4A5466",
             maxWidth: 960,
           }}
         >
@@ -53,9 +53,9 @@ export default function OpenGraphImage() {
                 display: "flex",
                 padding: "10px 22px",
                 borderRadius: 999,
-                border: "1px solid rgba(34,211,238,0.45)",
+                border: "1.5px solid #2F45C8",
                 fontSize: 24,
-                color: "rgba(255,255,255,0.8)",
+                color: "#24369F",
               }}
             >
               {label}

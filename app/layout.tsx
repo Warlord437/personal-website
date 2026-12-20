@@ -1,25 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import "./globals.css";
 
-import { AmbientBackground } from "@/components/layout/ambient-background";
-import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { siteConfig } from "@/lib/site-config";
 import { siteUrl } from "@/lib/site-url";
 
-const sans = IBM_Plex_Sans({
+// Fonts are bundled in the repo so builds never depend on downloading them.
+const sans = localFont({
+  src: "./fonts/BricolageGrotesque-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 800",
   display: "swap",
 });
 
-const display = Sora({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const mono = localFont({
+  src: "./fonts/JetBrainsMono-latin.woff2",
+  variable: "--font-mono",
+  weight: "400 500",
   display: "swap",
 });
 
@@ -57,8 +56,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b16",
-  colorScheme: "dark",
+  themeColor: "#EEF1F4",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -67,14 +66,11 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-background text-foreground">
+    <html lang="en">
       <body
-        className={`${sans.variable} ${display.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${sans.variable} ${mono.variable} min-h-screen bg-ground font-sans text-[18px] leading-[1.55] text-ink antialiased`}
       >
-        <SmoothScrollProvider>
-          <AmbientBackground />
-          {children}
-        </SmoothScrollProvider>
+        {children}
       </body>
     </html>
   );

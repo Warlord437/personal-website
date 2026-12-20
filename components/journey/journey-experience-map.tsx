@@ -7,18 +7,19 @@ import type { JourneyMilestone } from "@/lib/journey";
 import { cn } from "@/lib/utils";
 
 const desktopPath =
-  "M 10 76 C 18 66, 22 58, 28 52 S 40 35, 46 28 S 55 47, 61 64 S 72 48, 79 40 S 87 24, 91 16";
+  "M 8 76 C 14 68, 18 60, 22 54 S 32 34, 36 30 S 46 48, 50 58 S 60 70, 64 70 S 74 50, 78 40 S 88 22, 92 16";
 
 const desktopStops = [
-  { x: 10, y: 76, align: "right" },
-  { x: 28, y: 52, align: "left" },
-  { x: 46, y: 28, align: "left" },
-  { x: 61, y: 64, align: "right" },
-  { x: 79, y: 40, align: "right" },
-  { x: 91, y: 16, align: "right" },
+  { x: 8, y: 76, align: "left" },
+  { x: 22, y: 54, align: "left" },
+  { x: 36, y: 30, align: "left" },
+  { x: 50, y: 58, align: "right" },
+  { x: 64, y: 70, align: "right" },
+  { x: 78, y: 40, align: "right" },
+  { x: 92, y: 16, align: "right" },
 ] as const;
 
-const pathProgressStops = [0.1, 0.24, 0.42, 0.64, 0.84, 1] as const;
+const pathProgressStops = [0.08, 0.22, 0.38, 0.53, 0.66, 0.84, 1] as const;
 
 type JourneyExperienceMapProps = {
   milestones: readonly JourneyMilestone[];
@@ -293,7 +294,7 @@ export function JourneyExperienceMap({ milestones }: JourneyExperienceMapProps) 
 
               <div className="space-y-3">
                 <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/42">
-                  How it changed my product style
+                  How it shaped my work
                 </span>
                 <p className="text-sm leading-7 text-white/66 sm:text-[15px]">
                   {activeMilestone.narrative}
@@ -341,7 +342,7 @@ export function JourneyExperienceMap({ milestones }: JourneyExperienceMapProps) 
                   <p className="mt-1 text-sm leading-6 text-white/56">
                     {nextMilestone
                       ? nextMilestone.builds
-                      : "This is the operating model I now bring into AI product work."}
+                      : "This is the work I am focused on now."}
                   </p>
                 </div>
               </div>

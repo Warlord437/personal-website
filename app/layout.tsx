@@ -7,6 +7,7 @@ import "./globals.css";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { siteConfig } from "@/lib/site-config";
+import { siteUrl } from "@/lib/site-url";
 
 const sans = IBM_Plex_Sans({
   variable: "--font-sans",
@@ -23,19 +24,36 @@ const display = Sora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | AI Product Manager Portfolio`,
+    default: `${siteConfig.name} | AI Researcher and Product Builder`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.links.linkedin }],
   keywords: [
-    "AI Product Manager",
-    "Technical Product Manager",
-    "RAG workflows",
-    "AI systems",
-    "agentic products",
+    "Tathagata Saha",
+    "AI agents",
+    "AI coding agents",
+    "code review",
+    "human and AI interaction",
+    "Citefind",
+    "Frontier Outpost",
+    "applied AI",
   ],
+  openGraph: {
+    type: "website",
+    title: `${siteConfig.name} | AI Researcher and Product Builder`,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | AI Researcher and Product Builder`,
+    description: siteConfig.description,
+  },
 };
 
 export const viewport: Viewport = {

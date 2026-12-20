@@ -39,9 +39,9 @@ export function FooterCTA() {
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {[
-                  "AI product strategy",
-                  "Technical PM execution",
-                  "Workflow-heavy applied AI",
+                  "Research on AI agents",
+                  "Applied AI products",
+                  "Open source tools",
                 ].map((line, index) => (
                   <div key={line} className="relative pl-4">
                     <div className="absolute bottom-1 left-0 top-1 w-px bg-[linear-gradient(180deg,rgba(34,211,238,0.7),rgba(129,140,248,0.14))]" />
@@ -61,7 +61,7 @@ export function FooterCTA() {
                     Reach out
                   </span>
                   <p className="text-sm leading-6 text-white/60">
-                    Email is fastest. Resume, GitHub, and LinkedIn are one click away.
+                    Email is fastest. GitHub and LinkedIn are one click away.
                   </p>
                 </div>
 
@@ -75,7 +75,6 @@ export function FooterCTA() {
                 <div className="flex flex-wrap items-center gap-5">
                   <FooterLink href={siteConfig.links.github} label="GitHub" />
                   <FooterLink href={siteConfig.links.linkedin} label="LinkedIn" />
-                  <FooterLink href={siteConfig.links.resume} label="Resume" />
                 </div>
               </div>
             </div>

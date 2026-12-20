@@ -14,10 +14,11 @@ type BentoProjectGridProps = {
 };
 
 const desktopLayout: Record<FeaturedProjectId, string> = {
-  "repo-assistant-ai": "md:col-span-12 lg:col-span-7 lg:row-span-2",
-  "case-agent": "md:col-span-6 lg:col-span-5",
-  "context-based-file-search": "md:col-span-6 lg:col-span-5",
-  "t-bird-ai": "md:col-span-12 lg:col-span-12",
+  citefind: "md:col-span-12 lg:col-span-7 lg:row-span-2",
+  "frontier-outpost": "md:col-span-6 lg:col-span-5",
+  "repo-assistant-ai": "md:col-span-6 lg:col-span-5",
+  "case-agent": "md:col-span-6 lg:col-span-6",
+  "t-bird-ai": "md:col-span-6 lg:col-span-6",
 };
 
 export function BentoProjectGrid({

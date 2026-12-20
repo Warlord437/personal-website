@@ -11,8 +11,8 @@ export function BuildProcessSection() {
           <SectionHeading
             eyebrow="How I Build"
             titleId="how-i-build-title"
-            title="From messy workflow to trusted AI product system."
-            description="This section should tell a hiring manager how I think, not just list steps. I frame the problem, model the workflow, define the system, and ship a loop that learns."
+            title="How I take a messy problem to a working system."
+            description="I start from the problem, map how the work actually flows, set clear limits for the system, and then ship something small that I can learn from."
           />
         </MotionReveal>
 

@@ -99,7 +99,7 @@ export function ProjectMiniStory({
 
             <div className="rounded-[1.35rem] border border-white/8 bg-white/[0.03] p-4 backdrop-blur-md">
               <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/42">
-                PM move
+                Key decision
               </span>
               <p className="mt-2 text-sm leading-6 text-white/72">{project.insight}</p>
             </div>
@@ -127,7 +127,7 @@ export function ProjectMiniStory({
               <p className="max-w-xl text-sm leading-6 text-white/68">{project.summary}</p>
               <div className="rounded-[1.35rem] border border-white/8 bg-white/[0.03] p-4 backdrop-blur-md">
                 <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/42">
-                  PM move
+                  Key decision
                 </span>
                 <p className="mt-2 text-sm leading-6 text-white/72">{project.insight}</p>
               </div>

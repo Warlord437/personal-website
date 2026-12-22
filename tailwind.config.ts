@@ -12,6 +12,8 @@ const config: Config = {
         soft: "#3F4858",
         line: "#D3D9E2",
         hairline: "#E3E7EE",
+        panel: "#0E1116",
+        footer: "#C3CAD6",
         cobalt: { DEFAULT: "#2F45C8", dark: "#1E2F96", tint: "#E4E8FA", ink: "#24369F" },
         added: { bg: "#D7EFE2", ink: "#17583E", mark: "#1F7A55" },
         removed: { bg: "#F6DEDB", ink: "#8A2F2B", mark: "#A33B36" },

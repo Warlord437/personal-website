@@ -1,7 +1,10 @@
+import { siteConfig } from "@/lib/site-config";
+
 const navLinks = [
-  { href: "#about", label: "About" },
+  { href: "#story", label: "Story" },
   { href: "#research", label: "Research" },
   { href: "#projects", label: "Projects" },
+  { href: "#writing", label: "Writing" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
@@ -24,6 +27,12 @@ export function SiteNav() {
             {link.label}
           </a>
         ))}
+        <a
+          href={siteConfig.links.resume}
+          className="py-2.5 font-medium text-cobalt no-underline hover:text-cobalt-dark"
+        >
+          Resume
+        </a>
       </div>
     </nav>
   );

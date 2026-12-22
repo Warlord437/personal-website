@@ -1,9 +1,10 @@
-import { About } from "@/components/site/about";
 import { ContactFooter } from "@/components/site/contact-footer";
 import { Hero } from "@/components/site/hero";
+import { PageEffects } from "@/components/site/page-effects";
 import { Projects } from "@/components/site/projects";
 import { Research } from "@/components/site/research";
 import { SiteNav } from "@/components/site/site-nav";
+import { Story } from "@/components/site/story";
 import { Writing } from "@/components/site/writing";
 
 export default function HomePage() {
@@ -13,13 +14,14 @@ export default function HomePage() {
         <SiteNav />
         <main>
           <Hero />
-          <About />
+          <Story />
           <Research />
           <Projects />
           <Writing />
         </main>
       </div>
       <ContactFooter />
+      <PageEffects />
     </>
   );
 }

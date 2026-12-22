@@ -22,37 +22,61 @@ const mono = localFont({
   display: "swap",
 });
 
+const pageTitle = `${siteConfig.name}, ${siteConfig.title}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | AI Researcher and Product Builder`,
+    default: pageTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.links.linkedin }],
-  keywords: [
-    "Tathagata Saha",
-    "AI agents",
-    "AI coding agents",
-    "code review",
-    "human and AI interaction",
-    "Citefind",
-    "Frontier Outpost",
-    "applied AI",
-  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
-    title: `${siteConfig.name} | AI Researcher and Product Builder`,
+    type: "profile",
+    title: pageTitle,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: "en_US",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | AI Researcher and Product Builder`,
+    title: pageTitle,
     description: siteConfig.description,
   },
+};
+
+// Structured data so search engines can connect this page to the same
+// person on GitHub, LinkedIn, Substack and PyPI.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  url: siteUrl,
+  jobTitle: "Independent AI researcher",
+  description: siteConfig.description,
+  email: siteConfig.links.email,
+  knowsAbout: [
+    "Agentic AI",
+    "Human AI interaction",
+    "AI coding agents",
+    "Code review",
+    "Retrieval with citations",
+  ],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Thunderbird School of Global Management, Arizona State University" },
+    { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology" },
+  ],
+  affiliation: { "@type": "CollegeOrUniversity", name: "University of Calcutta" },
+  sameAs: [
+    siteConfig.links.github,
+    siteConfig.links.linkedin,
+    siteConfig.links.substack,
+    "https://pypi.org/project/citefind/",
+  ],
 };
 
 export const viewport: Viewport = {
@@ -70,6 +94,10 @@ export default function RootLayout({
       <body
         className={`${sans.variable} ${mono.variable} min-h-screen bg-ground font-sans text-[18px] leading-[1.55] text-ink antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>

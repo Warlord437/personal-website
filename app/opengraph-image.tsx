@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Tathagata Saha, AI researcher and product builder";
+export const alt = "Tathagata Saha, agentic AI and human AI interaction researcher";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,8 +31,8 @@ export default function OpenGraphImage() {
         >
           Tathagata Saha
         </div>
-        <div style={{ display: "flex", marginTop: 28, fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
-          AI researcher and product builder
+        <div style={{ display: "flex", marginTop: 28, fontSize: 68, fontWeight: 700, lineHeight: 1.05 }}>
+          Agentic AI and human AI interaction researcher
         </div>
         <div
           style={{
@@ -43,10 +43,10 @@ export default function OpenGraphImage() {
             maxWidth: 960,
           }}
         >
-          How AI agents and people work together on real software, and open tools to check that work.
+          How AI agents and the people who review them share the work, and open tools to check that work.
         </div>
         <div style={{ display: "flex", marginTop: 48, gap: 16 }}>
-          {["AI agents", "Code review", "Citefind", "Frontier Outpost"].map((label) => (
+          {["Agentic AI", "Human AI interaction", "Citefind", "Frontier Outpost"].map((label) => (
             <div
               key={label}
               style={{

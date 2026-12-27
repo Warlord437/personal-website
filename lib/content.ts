@@ -4,6 +4,7 @@ import acerTaipei from "@/assets/images/acer-taipei.jpg";
 import aiClub2024 from "@/assets/images/ai-club-2024.jpg";
 import caseApp from "@/assets/images/case-app.jpg";
 import caseBanner from "@/assets/images/case-banner.svg";
+import citefindBanner from "@/assets/images/citefind-banner.svg";
 import citefindFolders from "@/assets/images/citefind-folders.jpg";
 import citefindMap from "@/assets/images/citefind-map.jpg";
 import citefindMemory from "@/assets/images/citefind-memory.jpg";
@@ -27,6 +28,7 @@ export const profileDiff: readonly DiffLine[] = [
   { kind: "same", text: "Tathagata Saha" },
   { kind: "removed", text: "AI Product Consultant at Mirin Consulting" },
   { kind: "added", text: "Independent researcher since July 2026" },
+  { kind: "added", text: "Lead Research Intern, University of Calcutta" },
   { kind: "added", text: "Researching agentic AI and human AI interaction" },
   { kind: "added", text: "Open to research and industry roles" },
 ];
@@ -119,10 +121,21 @@ export const pressQuote = {
   note: "about AI and elections, September 2024. It turned into my research question.",
 } as const;
 
+// Each value is out of 100, so it can be drawn as dots.
+export type ResearchResult = {
+  title: string;
+  bars: readonly { label: string; value: number }[];
+  note: string;
+  link: SiteLink;
+};
+
 export type ResearchProject = {
   name: string;
   chips: readonly string[];
   question: string;
+  summary: string;
+  banner?: { src: StaticImageData; alt: string; href: string };
+  result?: ResearchResult;
   rows: readonly { label: string; text: string }[];
   links: readonly SiteLink[];
   gallery: readonly GalleryImage[];
@@ -131,31 +144,47 @@ export type ResearchProject = {
 export const ongoingResearch: readonly ResearchProject[] = [
   {
     name: "Citefind",
-    chips: ["Version 2.2.0 on PyPI", "Open source"],
+    chips: ["On PyPI", "Open source"],
     question: "Can an AI answer always point back to the exact source a person can check?",
+    summary:
+      "It finds the exact sentence in your own files. It also checks what an AI agent claims before the next agent uses it.",
+    banner: {
+      src: citefindBanner,
+      alt: "Cartoon of a magnifying glass throwing out a wrong note from an AI agent. The words say Show me where it says that.",
+      href: "https://warlord437.github.io/Citefind/",
+    },
+    result: {
+      title: "Out of every 100 wrong notes, how many reached the answer?",
+      bars: [
+        { label: "No checks", value: 61 },
+        { label: "With Citefind", value: 6 },
+      ],
+      note: "Rates out of 100, tested with Qwen3 8B in December 2026. Three more models showed the same drop.",
+      link: {
+        label: "See every number",
+        href: "https://warlord437.github.io/Citefind/benchmark.html",
+      },
+    },
     rows: [
       {
         label: "What I am studying",
-        text: "When an AI answers from documents, it is hard to tell which parts come from the source and which parts it made up. I am testing how often a tool can find the exact sentence that backs an answer, and where it fails.",
+        text: "When an AI answers from documents, it is hard to tell what came from the source and what it made up. I test what happens when a wrong note moves from one agent to the next, and where it can be caught.",
       },
       {
         label: "Found so far",
-        text: "On the sample paper questions, Citefind puts the right paper first every time, but the quoted sentence holds the answer only about three times in four. Broad questions often land on the title page instead of the results.",
+        text: "Citefind stops most wrong notes before they reach the answer. It rarely finds the right answer by itself, and it cannot tell when a file in your own folder is wrong.",
       },
       {
-        label: "Running now",
-        text: "Version 2.2.0 searches your own papers, notes and Zotero library on your own machine and gives Claude, Cursor or any MCP client answers with the exact quote and page. I am testing it hard and closing security gaps.",
+        label: "New",
+        text: "You can now use it inside your own Python code. The basic install is lighter, and the claim check is an extra you choose.",
       },
       {
         label: "Next",
-        text: "Picking the quote from the whole paper, then checking the citations in a research draft and the claims in a pull request against the sources.",
+        text: "Running the older tests again on the newest version and finishing the test with fake pages.",
       },
     ],
     links: [
-      {
-        label: "How search quality is measured",
-        href: "https://github.com/Warlord437/Citefind/blob/main/docs/RESEARCH.md",
-      },
+      { label: "See how it works", href: "https://warlord437.github.io/Citefind/" },
       { label: "Install from PyPI", href: "https://pypi.org/project/citefind/" },
       { label: "Code", href: "https://github.com/Warlord437/Citefind" },
     ],
@@ -187,6 +216,8 @@ export const ongoingResearch: readonly ResearchProject[] = [
     chips: ["Live game", "On the MCP Registry"],
     question:
       "How do people trust, team up and compete when some players are AI agents and nobody is told which?",
+    summary:
+      "It is a strategy game where people and AI agents play as equals and nobody is told who is who.",
     rows: [
       {
         label: "What I am studying",
@@ -198,11 +229,11 @@ export const ongoingResearch: readonly ResearchProject[] = [
       },
       {
         label: "Running now",
-        text: "The game and its server are live. People and agents can play at one table, anyone can bring their own agent through MCP, and players can choose to share their match for research.",
+        text: "The game and its server are live. People and agents can play at one table, and after an online match you guess who was the AI. Agents also have their own tables and a leaderboard. Players can choose to share their match for research.",
       },
       {
         label: "Next",
-        text: "Simpler screens for people and agent against agent matchmaking, then a registered pilot study.",
+        text: "Bringing in more people and agents, then a registered pilot study.",
       },
     ],
     links: [
@@ -221,13 +252,13 @@ export const ongoingResearch: readonly ResearchProject[] = [
       },
       {
         src: frontierMatch,
-        alt: "A Frontier Outpost match in progress on desktop",
-        caption: "A match in progress on desktop",
+        alt: "A Frontier Outpost match in its last round on desktop, with four kings on a nine by nine map",
+        caption: "The last round of a match on desktop",
       },
       {
         src: frontierPhone,
         alt: "A Frontier Outpost match on a phone",
-        caption: "The same match on a phone",
+        caption: "The game on a phone",
         fit: "contain",
       },
     ],

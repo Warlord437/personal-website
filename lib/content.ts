@@ -159,7 +159,7 @@ export const ongoingResearch: readonly ResearchProject[] = [
         { label: "No checks", value: 61 },
         { label: "With Citefind", value: 6 },
       ],
-      note: "Rates out of 100, tested with Qwen3 8B in December 2026. Three more models showed the same drop.",
+      note: "Rates out of 100, tested with Qwen3 8B in December 2026 with the claim check on. Three more models showed a similar drop.",
       link: {
         label: "See every number",
         href: "https://warlord437.github.io/Citefind/benchmark.html",
@@ -172,7 +172,7 @@ export const ongoingResearch: readonly ResearchProject[] = [
       },
       {
         label: "Found so far",
-        text: "Citefind stops most wrong notes before they reach the answer. It rarely finds the right answer by itself, and it cannot tell when a file in your own folder is wrong.",
+        text: "Citefind stops most wrong notes before they reach the answer. On normal questions, Qwen3 8B got 65 of every 100 right, with Citefind or without it. OLMo 2 7B dropped from 37 to 31. Citefind stops a mistake. It doesn't fix it. When I planted a wrong note, Qwen3 8B still ended up with the right answer only 14 times out of 100, up from 3 without Citefind. It also cannot tell when a file in your own folder is wrong.",
       },
       {
         label: "New",

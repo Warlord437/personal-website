@@ -1,14 +1,30 @@
+import Image from "next/image";
+
 import { ongoingResearch, papers, researchQuestions, type ResearchProject } from "@/lib/content";
 
 import { Chip, ChipRow } from "./chip";
 import { Gallery } from "./gallery";
 import { LinkRow } from "./link-row";
+import { ResultDots } from "./result-dots";
 import { SectionHeading } from "./section-heading";
 
 function ResearchFeature({ project }: { project: ResearchProject }) {
+  const { banner, result } = project;
+
   return (
     <article data-reveal className="rounded-[18px] border border-line bg-white p-4">
-      <Gallery images={project.gallery} />
+      {banner ? (
+        <a href={banner.href} target="_blank" rel="noreferrer" className="block">
+          <Image
+            src={banner.src}
+            alt={banner.alt}
+            unoptimized
+            className="block h-auto w-full rounded-[14px]"
+          />
+        </a>
+      ) : (
+        <Gallery images={project.gallery} />
+      )}
       <div className="flex flex-wrap gap-x-10 gap-y-2 px-3 pb-1 pt-4">
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
           <ChipRow>
@@ -21,6 +37,7 @@ function ResearchFeature({ project }: { project: ResearchProject }) {
           <p className="m-0 text-[19px] font-semibold leading-[1.35] text-cobalt-ink">
             {project.question}
           </p>
+          <p className="m-0 text-[17px] text-body">{project.summary}</p>
         </div>
         <div className="flex min-w-0 flex-[2_1_420px] flex-col">
           <dl className="m-0">
@@ -39,6 +56,16 @@ function ResearchFeature({ project }: { project: ResearchProject }) {
           </div>
         </div>
       </div>
+      {result ? (
+        <div className="mt-4 flex flex-wrap gap-4">
+          <div className="min-w-0 flex-[1_1_340px]">
+            <ResultDots result={result} />
+          </div>
+          <div className="min-w-0 flex-[1.4_1_400px]">
+            <Gallery images={project.gallery} sizes="(min-width: 1120px) 600px, 100vw" />
+          </div>
+        </div>
+      ) : null}
     </article>
   );
 }

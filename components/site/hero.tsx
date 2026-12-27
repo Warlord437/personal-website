@@ -27,7 +27,7 @@ export function Hero() {
             Read my story
           </a>
           <a
-            href="#projects"
+            href="#research"
             className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-medium text-ink no-underline transition-colors hover:bg-white"
           >
             See what I am building
